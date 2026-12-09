@@ -1,5 +1,5 @@
-patch version: 2.26.12-12066-802 (477c9b70)
-patch date: 2026-12-09 08:08:32 UTC (+00:00)
+patch version: 2.26.12-12069-802 (7e17dde2)
+patch date: 2026-12-09 19:32:50 UTC (+00:00)
 ---
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index f5fe90a2..4c031a4f 100644
@@ -452,7 +452,7 @@ index 4cda2edd..6cd27dae 100644
  
  #endif
 diff --git a/globals.h b/globals.h
-index caf7cdcd..074b09d1 100644
+index cd03aa9b..8c11a1fb 100644
 --- a/globals.h
 +++ b/globals.h
 @@ -368,9 +368,9 @@
@@ -465,7 +465,7 @@ index caf7cdcd..074b09d1 100644
 -#define BOARD_URL				"https://board.streamboard.tv"
 +#define BOARD_URL				"https://github.com/oscam-mirror/oscam-emu/discussions"
  #ifndef CS_VERSION
- #define CS_VERSION				"2.26.12-12066"
+ #define CS_VERSION				"2.26.12-12069"
  #endif
 @@ -407,14 +407,18 @@
  #define CS_ECM_RINGBUFFER_MAX	0x10	// max size for ECM last responsetimes ringbuffer. Keep this set to power of 2 values!
@@ -705,7 +705,7 @@ index 2adf4518..76f0a6ff 100644
  			ErrorCode = oscam_sttkd_KeyWrite(tkd_desc_info[demux[demux_id].dev_index].key_hndl, l, cw + (l * 8));
  
 diff --git a/module-dvbapi.c b/module-dvbapi.c
-index f40f5825..2eed8d86 100644
+index c94149c7..db828e70 100644
 --- a/module-dvbapi.c
 +++ b/module-dvbapi.c
 @@ -1893,7 +1893,14 @@ void dvbapi_start_emm_filter(int32_t demux_id)
@@ -859,7 +859,7 @@ index f40f5825..2eed8d86 100644
  	{
  		dvbapi_start_pmt_filter(demux_id);
  	}
-@@ -5603,6 +5696,7 @@ void dvbapi_process_input(int32_t demux_id, int32_t filter_num, uint8_t *buffer,
+@@ -5609,6 +5702,7 @@ void dvbapi_process_input(int32_t demux_id, int32_t filter_num, uint8_t *buffer,
  	if(filtertype == TYPE_ECM && curpid)
  	{
  		uint32_t chid = 0x10000;
@@ -867,7 +867,7 @@ index f40f5825..2eed8d86 100644
  		ECM_REQUEST *er;
  
  		if(len != 0) // len = 0 receiver encountered an internal bufferoverflow!
-@@ -5628,8 +5722,25 @@ void dvbapi_process_input(int32_t demux_id, int32_t filter_num, uint8_t *buffer,
+@@ -5634,8 +5728,25 @@ void dvbapi_process_input(int32_t demux_id, int32_t filter_num, uint8_t *buffer,
  				return;
  			}
  
@@ -894,7 +894,7 @@ index f40f5825..2eed8d86 100644
  			{
  				if(!(er = get_ecmtask()))
  				{
-@@ -5973,6 +6084,35 @@ void dvbapi_process_input(int32_t demux_id, int32_t filter_num, uint8_t *buffer,
+@@ -5979,6 +6090,35 @@ void dvbapi_process_input(int32_t demux_id, int32_t filter_num, uint8_t *buffer,
  			return; // just skip on internal buffer overflow
  		}
  
@@ -930,7 +930,7 @@ index f40f5825..2eed8d86 100644
  		// fix to handle more than one irdeto emm packet
  		uint8_t *pbuf = buffer;
  		int32_t done = 0;
-@@ -7216,8 +7356,10 @@ void dvbapi_write_cw(int32_t demux_id, int32_t pid, int32_t stream_id, uint8_t *
+@@ -7223,8 +7363,10 @@ void dvbapi_write_cw(int32_t demux_id, int32_t pid, int32_t stream_id, uint8_t *
  	for(n = 0; n < 2; n++)
  	{
  		// Check if cw has changed and if new cw is empty (all zeros)
@@ -942,7 +942,7 @@ index f40f5825..2eed8d86 100644
  		{
  			// prepare ca device
  			uint32_t idx = dvbapi_ca_set_pid(demux_id, pid, stream_id, (algo == CA_ALGO_DES), msgid);
-@@ -7509,7 +7651,9 @@ void dvbapi_send_dcw(struct s_client *client, ECM_REQUEST *er)
+@@ -7516,7 +7658,9 @@ void dvbapi_send_dcw(struct s_client *client, ECM_REQUEST *er)
  
  		// 0=matching ecm hash, 2=no filter, 3=table reset, 4=cache-ex response
  		// Check only against last_cw[0] (index 0) - No need to check the rest
@@ -953,7 +953,7 @@ index f40f5825..2eed8d86 100644
  		{
  			// check for matching control word
  			if(memcmp(er->cw, demux[i].last_cw[0][0], 8) == 0 &&
-@@ -8526,7 +8670,9 @@ int32_t dvbapi_check_ecm_delayed_delivery(int32_t demux_id, ECM_REQUEST *er)
+@@ -8533,7 +8677,9 @@ int32_t dvbapi_check_ecm_delayed_delivery(int32_t demux_id, ECM_REQUEST *er)
  	}
  
  	// Check for null cw
@@ -10537,7 +10537,7 @@ index 324c43bc..284f47e0 100644
  				prv = ea;
  				continue; // proxy can convert or reject
 diff --git a/module-streamrelay.c b/module-streamrelay.c
-index b313a914..17fb28f2 100644
+index e137722b..2aa873ff 100644
 --- a/module-streamrelay.c
 +++ b/module-streamrelay.c
 @@ -15,6 +15,12 @@
@@ -10554,7 +10554,7 @@ index b313a914..17fb28f2 100644
  #define STREAM_VIDEO     0x01
  #define STREAM_AUDIO     0x02
 @@ -42,12 +48,28 @@ static pthread_mutex_t stream_server_mutex;
- static int32_t glistenfd, mod_idx, gconncount = 0, gconnfd[STREAM_SERVER_MAX_CONNECTIONS], stream_resptime[STREAM_SERVER_MAX_CONNECTIONS];
+ static int32_t glistenfd = -1, mod_idx, gconncount = 0, gconnfd[STREAM_SERVER_MAX_CONNECTIONS], stream_resptime[STREAM_SERVER_MAX_CONNECTIONS];
  static char ecm_src[STREAM_SERVER_MAX_CONNECTIONS][9];
  static IN_ADDR_T client_ip[STREAM_SERVER_MAX_CONNECTIONS], stream_host_ip[STREAM_SERVER_MAX_CONNECTIONS];
 +#ifdef WITH_EMU
@@ -11583,7 +11583,7 @@ index b313a914..17fb28f2 100644
  		}
  		SAFE_MUTEX_UNLOCK(&fixed_key_srvid_mutex);
  
-@@ -1330,12 +2105,88 @@ void *streamrelay_handler(struct s_client *UNUSED(cl), uint8_t *UNUSED(mbuf), in
+@@ -1351,12 +2126,88 @@ void *streamrelay_handler(struct s_client *UNUSED(cl), uint8_t *UNUSED(mbuf), in
  			snprintf(authtmp, sizeof(authtmp), "%s:%s", cfg.stream_source_auth_user, cfg.stream_source_auth_password);
  			b64encode(authtmp, cs_strlen(authtmp), &stream_source_auth);
  		}
@@ -11841,10 +11841,10 @@ index cabe876a..2dedf17f 100644
  		return 1; // reader caid is not real caid
  	}
 diff --git a/oscam-config-global.c b/oscam-config-global.c
-index f23d8f7a..d9c8d80d 100644
+index 343a02a1..0dba3cf0 100644
 --- a/oscam-config-global.c
 +++ b/oscam-config-global.c
-@@ -1029,6 +1029,10 @@ static const struct config_list streamrelay_opts[] =
+@@ -1096,6 +1096,10 @@ static const struct config_list streamrelay_opts[] =
  	DEF_OPT_STR("stream_source_auth_password"    , OFS(stream_source_auth_password),  NULL),
  	DEF_OPT_UINT32("stream_relay_buffer_time"    , OFS(stream_relay_buffer_time),     0),
  	DEF_OPT_UINT8("stream_relay_reconnect_count" , OFS(stream_relay_reconnect_count), 0),
@@ -11906,10 +11906,10 @@ index dab2eb49..71857825 100644
  		0
  	};
 diff --git a/oscam-config.h b/oscam-config.h
-index c2c14e43..5a4d5db0 100644
+index e988b80e..c476275c 100644
 --- a/oscam-config.h
 +++ b/oscam-config.h
-@@ -68,6 +68,7 @@ enum ftab_fn
+@@ -70,6 +70,7 @@ enum ftab_fn
  	FTAB_LOCALCARDS            = 0x20,
  	FTAB_IGNCHKSMCAID          = 0x40,
  	FTAB_IGNCRCCEX4USERONLYFOR = 0x80,
@@ -12022,7 +12022,7 @@ index 576804c9..6e1c7137 100644
  	return "unknown";
  }
 diff --git a/oscam.c b/oscam.c
-index e22bf175..74abe1d0 100644
+index 5caf71f2..7b2a9dad 100644
 --- a/oscam.c
 +++ b/oscam.c
 @@ -44,6 +44,10 @@
@@ -12045,7 +12045,7 @@ index e22bf175..74abe1d0 100644
  
  	fprintf(fp, "\n");
  	write_conf(MODULE_CAMD33, "camd 3.3x");
-@@ -1667,6 +1673,9 @@ const struct s_cardreader *cardreaders[] =
+@@ -1756,6 +1762,9 @@ const struct s_cardreader *cardreaders[] =
  #ifdef CARDREADER_STINGER
  	&cardreader_stinger,
  #endif
@@ -12055,7 +12055,7 @@ index e22bf175..74abe1d0 100644
  
  	NULL
  };
-@@ -1847,6 +1856,9 @@ int32_t main(int32_t argc, char *argv[])
+@@ -1938,6 +1947,9 @@ int32_t main(int32_t argc, char *argv[])
  
  	init_sidtab();
  	init_readerdb();

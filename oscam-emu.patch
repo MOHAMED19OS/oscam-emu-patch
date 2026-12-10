@@ -1,5 +1,5 @@
-patch version: 2.26.12-12070-802 (d955b9e0)
-patch date: 2026-12-10 18:08:50 UTC (+00:00)
+patch version: 2.26.12-12072-802 (32d0bc57)
+patch date: 2026-12-10 18:10:57 UTC (+00:00)
 ---
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index f5fe90a2..4c031a4f 100644
@@ -452,7 +452,7 @@ index 4cda2edd..6cd27dae 100644
  
  #endif
 diff --git a/globals.h b/globals.h
-index fb4cc368..53e9633e 100644
+index 51cf3e17..fac0db51 100644
 --- a/globals.h
 +++ b/globals.h
 @@ -368,9 +368,9 @@
@@ -465,7 +465,7 @@ index fb4cc368..53e9633e 100644
 -#define BOARD_URL				"https://board.streamboard.tv"
 +#define BOARD_URL				"https://github.com/oscam-mirror/oscam-emu/discussions"
  #ifndef CS_VERSION
- #define CS_VERSION				"2.26.12-12070"
+ #define CS_VERSION				"2.26.12-12072"
  #endif
 @@ -407,14 +407,18 @@
  #define CS_ECM_RINGBUFFER_MAX	0x10	// max size for ECM last responsetimes ringbuffer. Keep this set to power of 2 values!
@@ -627,7 +627,7 @@ index 1134ada8..7ecde8b2 100644
  				xcard = ncard; // remember card (D+ / 1810 fix) if request has no provider, but card has
  			}
 diff --git a/module-cw-cycle-check.c b/module-cw-cycle-check.c
-index 19f8ca36..848a7852 100644
+index 7e134fdd..f9a5a3bc 100644
 --- a/module-cw-cycle-check.c
 +++ b/module-cw-cycle-check.c
 @@ -123,7 +123,9 @@ static uint8_t checkvalidCW(ECM_REQUEST *er)

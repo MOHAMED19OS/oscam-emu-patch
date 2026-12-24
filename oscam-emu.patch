@@ -1,5 +1,5 @@
-patch version: 2.26.12-12049-802 (52daacdd)
-patch date: 2026-12-24 08:53:01 UTC (+00:00)
+patch version: 2.26.12-12049-802 (a9201119)
+patch date: 2026-12-24 09:15:11 UTC (+00:00)
 ---
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index f5fe90a2..4c031a4f 100644
@@ -14604,7 +14604,7 @@ index 96a7a4a6..3f1dee66 100644
  			else
  			{
 diff --git a/module-webif.c b/module-webif.c
-index 175f82bb..3e24d680 100644
+index 175f82bb..af0a713c 100644
 --- a/module-webif.c
 +++ b/module-webif.c
 @@ -20,7 +20,6 @@
@@ -14885,7 +14885,7 @@ index 175f82bb..3e24d680 100644
  			if(write_server() != 0) { tpl_addMsg(vars, "Write Config failed!"); } else { tpl_addMsg(vars, "Reader config updated and saved"); }
  
 -			if(is_network_reader(rdr))    //physical readers make trouble if re-started
-+			if(is_network_reader(rdr) || rdr->typ == R_EMU)    //physical readers make trouble if re-started
++			if(is_network_reader(rdr) || rdr->typ == R_EMU) //physical readers make trouble if re-started
  			{
 -				if(rdr->typ != R_GBOX)
 -				{
@@ -17998,7 +17998,7 @@ index c4513311..71857825 100644
  	init_cardreader(); // start the readers
  }
 diff --git a/oscam-config.h b/oscam-config.h
-index 743095fb..c3404015 100644
+index 743095fb..3bfeb45f 100644
 --- a/oscam-config.h
 +++ b/oscam-config.h
 @@ -1,8 +1,6 @@
@@ -18016,7 +18016,7 @@ index 743095fb..c3404015 100644
  	FTAB_DOUBLECHECK           = 0x100,
 -	FTAB_CCCGBXRESHARE         = 0x200
 +	FTAB_CCCGBXRESHARE         = 0x200,
-+	FTAB_EMUAU                 = 0x300
++	FTAB_EMUAU                 = 0x400
  };
  
  void ftab_fn(const char *token, char *value, void *setting, long ftab_type, FILE *f);

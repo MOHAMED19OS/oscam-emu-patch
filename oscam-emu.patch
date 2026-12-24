@@ -1,5 +1,5 @@
-patch version: 2.26.12-12091-802 (ba1a20c2)
-patch date: 2026-12-24 09:29:45 UTC (+00:00)
+patch version: 2.26.12-12091-802 (40d9b00d)
+patch date: 2026-12-24 09:44:50 UTC (+00:00)
 ---
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index f5fe90a2..4c031a4f 100644
@@ -11798,7 +11798,7 @@ index 96a7a4a6..395aaeb3 100644
  										if(ok == 0)
  										{
 diff --git a/module-webif.c b/module-webif.c
-index 175f82bb..c97657da 100644
+index 175f82bb..15a41808 100644
 --- a/module-webif.c
 +++ b/module-webif.c
 @@ -272,8 +272,9 @@ static void tpl_add_group_limit_vars(struct templatevars *vars)
@@ -11845,7 +11845,7 @@ index 175f82bb..c97657da 100644
  	if(rdr->cc_keepalive)
  		{ tpl_addVar(vars, TPLADD, "KEEPALIVECHECKED", "checked"); }
  #endif
-@@ -3378,6 +3386,23 @@ static char *send_oscam_reader_config(struct templatevars *vars, struct uriparam
+@@ -3378,6 +3386,16 @@ static char *send_oscam_reader_config(struct templatevars *vars, struct uriparam
  	tpl_addVar(vars, TPLADD, "USERSCRIPT", xml_encode(vars, rdr->userscript));
  #endif
  
@@ -11856,20 +11856,13 @@ index 175f82bb..c97657da 100644
 +	free_mk_t(value);
 +
 +	// Date-coded BISS keys
-+	if(!apicall)
-+	{
-+		tpl_addVar(vars, TPLADD, "EMUDATECODEDENABLED", (rdr->emu_datecodedenabled == 1) ? "checked" : "");
-+	}
-+	else
-+	{
-+		tpl_addVar(vars, TPLADD, "EMUDATECODEDENABLED", (rdr->emu_datecodedenabled == 1) ? "1" : "0");
-+	}
++	tpl_addVar(vars, TPLADD, "EMUDATECODEDENABLED", (rdr->emu_datecodedenabled == 1) ? "checked" : "");
 +#endif
 +
  	tpl_addVar(vars, TPLADD, "PROTOCOL", reader_get_type_desc(rdr, 0));
  
  	// Show only parameters which needed for the reader
-@@ -3399,6 +3424,9 @@ static char *send_oscam_reader_config(struct templatevars *vars, struct uriparam
+@@ -3399,6 +3417,9 @@ static char *send_oscam_reader_config(struct templatevars *vars, struct uriparam
  	case R_CAMD35 :
  		tpl_addVar(vars, TPLAPPEND, "READERDEPENDINGCONFIG", tpl_getTpl(vars, "READERCONFIGCAMD35BIT"));
  		break;
@@ -11879,7 +11872,7 @@ index 175f82bb..c97657da 100644
  	case R_CS378X :
  		tpl_addVar(vars, TPLAPPEND, "READERDEPENDINGCONFIG", tpl_getTpl(vars, "READERCONFIGCS378XBIT"));
  		break;
-@@ -5405,9 +5433,34 @@ static char *send_oscam_entitlement(struct templatevars *vars, struct uriparams
+@@ -5405,9 +5426,34 @@ static char *send_oscam_entitlement(struct templatevars *vars, struct uriparams
  
  					tpl_addVar(vars, TPLAPPEND, "LOGHISTORY", "<BR><BR>New Structure:<BR>");
  					char tbuffer[83];
@@ -11914,7 +11907,7 @@ index 175f82bb..c97657da 100644
  						localtime_r(&item->start, &start_t);
  						localtime_r(&item->end, &end_t);
  
-@@ -5923,6 +5976,9 @@ static char *send_oscam_status(struct templatevars * vars, struct uriparams * pa
+@@ -5923,6 +5969,9 @@ static char *send_oscam_status(struct templatevars * vars, struct uriparams * pa
  						filtered = (type == cl->typ) || (type == 'x' && (cl->typ == 'p' || cl->typ == 'r') && (cl->reader && cl->reader->cacheex.mode));
  #else
  						filtered = (type == cl->typ);
@@ -11924,7 +11917,7 @@ index 175f82bb..c97657da 100644
  #endif
  					}
  				}
-@@ -8103,6 +8159,9 @@ static char *send_oscam_files(struct templatevars * vars, struct uriparams * par
+@@ -8103,6 +8152,9 @@ static char *send_oscam_files(struct templatevars * vars, struct uriparams * par
  		{ "stats.info",      MNU_GBX_FSTAINF,   FTYPE_GBOX },     // id 27
  		{ "expired.info",    MNU_GBX_FEXPINF,   FTYPE_GBOX },     // id 28
  		{ "info.log",        MNU_GBX_INFOLOG,   FTYPE_GBOX },     // id 29
@@ -11934,7 +11927,7 @@ index 175f82bb..c97657da 100644
  #endif
  		{ NULL, 0, 0 },
  	};
-@@ -8714,7 +8773,11 @@ static char *send_oscam_EMM_running(struct templatevars * vars, struct uriparams
+@@ -8714,7 +8766,11 @@ static char *send_oscam_EMM_running(struct templatevars * vars, struct uriparams
  		else if(!proxy && rdr->csystem_active)     // local active reader
  		{
  			csystem = rdr->csystem;
@@ -11947,7 +11940,7 @@ index 175f82bb..c97657da 100644
  		}
  
  		if(csystem)
-@@ -10222,7 +10285,11 @@ static int32_t readRequest(FILE * f, IN_ADDR_T in, char **result, int8_t forcePl
+@@ -10222,7 +10278,11 @@ static int32_t readRequest(FILE * f, IN_ADDR_T in, char **result, int8_t forcePl
  	int32_t fd;
  	int8_t allocation_failed = 0;
  	struct timespec deadline;

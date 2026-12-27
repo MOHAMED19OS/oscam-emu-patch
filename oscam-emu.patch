@@ -1,5 +1,5 @@
-patch version: 2.26.12-12095-802 (570b88bd)
-patch date: 2026-12-27 18:04:17 UTC (+00:00)
+patch version: 2.26.12-12096-802 (c14a8aa2)
+patch date: 2026-12-27 18:33:10 UTC (+00:00)
 ---
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index f5fe90a2..4c031a4f 100644
@@ -143,15 +143,15 @@ index e4a83b80..369bdd59 100644
  SRC-$(CONFIG_CW_CYCLE_CHECK) += module-cw-cycle-check.c
  SRC-$(CONFIG_WITH_AZBOX) += module-dvbapi-azbox.c
 diff --git a/README.config b/README.config
-index 03c70f7d..9b99c3c4 100644
+index a615d8b1..b6f8ca46 100644
 --- a/README.config
 +++ b/README.config
 @@ -81,7 +81,7 @@ Examples:
    ./config.sh --create-cert ecdsa prime256v1 ca 'My OSCam Distribution'
  
  Available options:
--       addons: WEBIF WEBIF_LIVELOG WEBIF_JQUERY WITH_COMPRESS_WEBIF WITH_SSL HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT CLOCKFIX IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING
-+       addons: WEBIF WEBIF_LIVELOG WEBIF_JQUERY WITH_COMPRESS_WEBIF WITH_SSL HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT CLOCKFIX IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING WITH_EMU WITH_SOFTCAM
+-       addons: WEBIF WEBIF_LIVELOG WEBIF_JQUERY WITH_COMPRESS_WEBIF WITH_SSL HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING
++       addons: WEBIF WEBIF_LIVELOG WEBIF_JQUERY WITH_COMPRESS_WEBIF WITH_SSL HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING WITH_EMU WITH_SOFTCAM
      protocols: MODULE_CAMD33 MODULE_CAMD35 MODULE_CAMD35_TCP MODULE_NEWCAMD MODULE_CCCAM MODULE_CCCSHARE MODULE_GBOX MODULE_RADEGAST MODULE_SCAM MODULE_SERIAL MODULE_CONSTCW MODULE_PANDORA MODULE_GHTTP MODULE_STREAMRELAY
        readers: READER_NAGRA READER_NAGRA_MERLIN READER_IRDETO READER_CONAX READER_CRYPTOWORKS READER_SECA READER_VIACCESS READER_VIDEOGUARD READER_DRE READER_TONGFANG READER_BULCRYPT READER_GRIFFIN READER_DGCRYPT
   card_readers: CARDREADER_PHOENIX CARDREADER_INTERNAL CARDREADER_SC8IN1 CARDREADER_MP35 CARDREADER_SMARGO CARDREADER_DB2COM CARDREADER_STAPI CARDREADER_STAPI5 CARDREADER_STINGER CARDREADER_DRECAS
@@ -327,7 +327,7 @@ index dc13a255..30332f7a 100644
 +Configuration wiki:
 +   https://wiki.streamboard.tv/wiki/OSCam/de/Config/oscam.conf
 diff --git a/config.h b/config.h
-index 06b18eec..47afd658 100644
+index be1bd761..63610390 100644
 --- a/config.h
 +++ b/config.h
 @@ -1,6 +1,8 @@
@@ -349,14 +349,14 @@ index 06b18eec..47afd658 100644
  //#define WITH_NEUTRINO 1
  #define READ_SDT_CHARSETS 1
 diff --git a/config.sh b/config.sh
-index 8cbf8eef..67faf9ac 100755
+index 1365496c..d4051ca5 100755
 --- a/config.sh
 +++ b/config.sh
 @@ -1,6 +1,6 @@
  #!/bin/sh
  
--addons="WEBIF WEBIF_LIVELOG WEBIF_JQUERY WEBIF_WIKI WITH_COMPRESS_WEBIF HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT CLOCKFIX IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING"
-+addons="WEBIF WEBIF_LIVELOG WEBIF_JQUERY WEBIF_WIKI WITH_COMPRESS_WEBIF HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT CLOCKFIX IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING WITH_EMU WITH_SOFTCAM"
+-addons="WEBIF WEBIF_LIVELOG WEBIF_JQUERY WEBIF_WIKI WITH_COMPRESS_WEBIF HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING"
++addons="WEBIF WEBIF_LIVELOG WEBIF_JQUERY WEBIF_WIKI WITH_COMPRESS_WEBIF HAVE_DVBAPI WITH_EXTENDED_CW WITH_NEUTRINO READ_SDT_CHARSETS CS_ANTICASC WITH_DEBUG MODULE_MONITOR WITH_LB CS_CACHEEX CS_CACHEEX_AIO CW_CYCLE_CHECK LCDSUPPORT LEDSUPPORT IPV6SUPPORT WITH_ARM_NEON WITH_SIGNING WITH_EMU WITH_SOFTCAM"
  protocols="MODULE_CAMD33 MODULE_CAMD35 MODULE_CAMD35_TCP MODULE_NEWCAMD MODULE_CCCAM MODULE_CCCSHARE MODULE_GBOX MODULE_RADEGAST MODULE_SCAM MODULE_SERIAL MODULE_CONSTCW MODULE_PANDORA MODULE_GHTTP MODULE_STREAMRELAY"
  readers="READER_NAGRA READER_NAGRA_MERLIN READER_IRDETO READER_CONAX READER_CRYPTOWORKS READER_SECA READER_VIACCESS READER_VIDEOGUARD READER_DRE READER_TONGFANG READER_BULCRYPT READER_GRIFFIN READER_DGCRYPT"
  card_readers="CARDREADER_PHOENIX CARDREADER_INTERNAL CARDREADER_SC8IN1 CARDREADER_MP35 CARDREADER_SMARGO CARDREADER_DB2COM CARDREADER_STAPI CARDREADER_STAPI5 CARDREADER_STINGER CARDREADER_DRECAS"
@@ -369,7 +369,7 @@ index 8cbf8eef..67faf9ac 100755
  # CONFIG_WITH_NEUTRINO=n
  CONFIG_READ_SDT_CHARSETS=y
  # CONFIG_CS_ANTICASC=n
-@@ -28,6 +28,8 @@ CONFIG_WITH_LB=y
+@@ -27,6 +27,8 @@ CONFIG_WITH_LB=y
  # CONFIG_IPV6SUPPORT=n
  # CONFIG_WITH_ARM_NEON=n
  # CONFIG_WITH_SIGNING=n
@@ -378,7 +378,7 @@ index 8cbf8eef..67faf9ac 100755
  # CONFIG_MODULE_CAMD33=n
  CONFIG_MODULE_CAMD35=y
  CONFIG_MODULE_CAMD35_TCP=y
-@@ -331,8 +333,8 @@ get_opts() {
+@@ -330,8 +332,8 @@ get_opts() {
  
  update_deps() {
  	# Calculate dependencies
@@ -389,7 +389,7 @@ index 8cbf8eef..67faf9ac 100755
  	disabled WEBIF && disable_opt WEBIF_LIVELOG >/dev/null
  	disabled WEBIF && disable_opt WEBIF_JQUERY >/dev/null
  	disabled WEBIF && disable_opt WEBIF_WIKI >/dev/null
-@@ -340,6 +342,9 @@ update_deps() {
+@@ -339,6 +341,9 @@ update_deps() {
  	enabled MODULE_CCCSHARE && enable_opt MODULE_CCCAM >/dev/null
  	enabled_any CARDREADER_DB2COM CARDREADER_MP35 CARDREADER_SC8IN1 CARDREADER_STINGER && enable_opt CARDREADER_PHOENIX >/dev/null
  	enabled CS_CACHEEX_AIO && enable_opt CS_CACHEEX >/dev/null
@@ -399,7 +399,7 @@ index 8cbf8eef..67faf9ac 100755
  }
  
  list_config() {
-@@ -391,9 +396,9 @@ list_config() {
+@@ -390,9 +395,9 @@ list_config() {
  	not_have_flag USE_LIBCRYPTO && echo "CONFIG_LIB_AES=y" || echo "# CONFIG_LIB_AES=n"
  	enabled MODULE_CCCAM && echo "CONFIG_LIB_RC6=y" || echo "# CONFIG_LIB_RC6=n"
  	not_have_flag USE_LIBCRYPTO && enabled MODULE_CCCAM && echo "CONFIG_LIB_SHA1=y" || echo "# CONFIG_LIB_SHA1=n"
@@ -412,7 +412,7 @@ index 8cbf8eef..67faf9ac 100755
  	enabled READER_NAGRA_MERLIN && echo "CONFIG_LIB_MDC2=y" || echo "# CONFIG_LIB_MDC2=n"
  	enabled READER_NAGRA_MERLIN && echo "CONFIG_LIB_FAST_AES=y" || echo "# CONFIG_LIB_FAST_AES=n"
  	enabled_any READER_NAGRA_MERLIN WITH_SIGNING && echo "CONFIG_LIB_SHA256=y" || echo "# CONFIG_LIB_SHA256=n"
-@@ -520,6 +525,8 @@ menu_addons() {
+@@ -518,6 +523,8 @@ menu_addons() {
  		IPV6SUPPORT			"IPv6 support (experimental)"					$(check_test "IPV6SUPPORT") \
  		WITH_ARM_NEON		"ARM NEON (SIMD/MPE) support"					$(check_test "WITH_ARM_NEON") \
  		WITH_SIGNING		"Binary signing with X.509 certificate"			$(check_test "WITH_SIGNING") \
@@ -421,7 +421,7 @@ index 8cbf8eef..67faf9ac 100755
  		2> "${tempfile}"
  
  	opt=${?}
-@@ -904,7 +911,8 @@ do
+@@ -902,7 +909,8 @@ do
  	;;
  	'-v'|'--oscam-version')
  		version=`grep '^#define CS_VERSION' globals.h | cut -d\" -f2`
@@ -431,7 +431,7 @@ index 8cbf8eef..67faf9ac 100755
  		break
  	;;
  	'--submodule')
-@@ -955,7 +963,7 @@ do
+@@ -953,7 +961,7 @@ do
  		break
  	;;
  	'-c'|'--oscam-commit')
@@ -452,7 +452,7 @@ index 4cda2edd..6cd27dae 100644
  
  #endif
 diff --git a/globals.h b/globals.h
-index a66143d3..402105a0 100644
+index bdaf7454..f2a3e092 100644
 --- a/globals.h
 +++ b/globals.h
 @@ -368,9 +368,9 @@
@@ -465,7 +465,7 @@ index a66143d3..402105a0 100644
 -#define BOARD_URL				"https://board.streamboard.tv"
 +#define BOARD_URL				"https://github.com/oscam-mirror/oscam-emu/discussions"
  #ifndef CS_VERSION
- #define CS_VERSION				"2.26.12-12095"
+ #define CS_VERSION				"2.26.12-12096"
  #endif
 @@ -407,14 +407,18 @@
  #define CS_ECM_RINGBUFFER_MAX	0x10	// max size for ECM last responsetimes ringbuffer. Keep this set to power of 2 values!
@@ -11786,10 +11786,10 @@ index f43ff557..2f0e1b16 100644
  
  #endif // MODULE_STREAMRELAY_H_
 diff --git a/module-webif-tpl.c b/module-webif-tpl.c
-index 96a7a4a6..395aaeb3 100644
+index a506c273..9217b701 100644
 --- a/module-webif-tpl.c
 +++ b/module-webif-tpl.c
-@@ -539,6 +539,7 @@ static const char *tpl_getUnparsedTpl_ref(const char *name, int8_t removeHeader,
+@@ -538,6 +538,7 @@ static const char *tpl_getUnparsedTpl_ref(const char *name, int8_t removeHeader,
  											check_conf(WITH_SSL, ptr2);
  											check_conf(WITH_STAPI, ptr2);
  											check_conf(WITH_STAPI5, ptr2);
@@ -11798,7 +11798,7 @@ index 96a7a4a6..395aaeb3 100644
  										if(ok == 0)
  										{
 diff --git a/module-webif.c b/module-webif.c
-index 71adea7d..fd37c142 100644
+index 71adea7d..fba01d73 100644
 --- a/module-webif.c
 +++ b/module-webif.c
 @@ -272,8 +272,9 @@ static void tpl_add_group_limit_vars(struct templatevars *vars)
@@ -11824,15 +11824,12 @@ index 71adea7d..fd37c142 100644
  
  	tpl_printf(vars, TPLADD, "TMP", "STREAMCONFIGCLIENTSELECTED%d", cfg.stream_display_client);
  	tpl_addVar(vars, TPLADD, tpl_getVar(vars, "TMP"), "selected");
-@@ -2718,9 +2724,9 @@ static char *send_oscam_reader_config(struct templatevars *vars, struct uriparam
- 			chk_reader("services", servicelabels, rdr);
- 			chk_reader("lb_whitelist_services", servicelabelslb, rdr);
+@@ -2720,7 +2726,7 @@ static char *send_oscam_reader_config(struct templatevars *vars, struct uriparam
  
--			if(write_server() != 0) { tpl_addMsg(vars, "Write Config failed!"); } else { tpl_addMsg(vars, "Reader config updated and saved"); }
-+		if(write_server() != 0) { tpl_addMsg(vars, "Write Config failed!"); } else { tpl_addMsg(vars, "Reader config updated and saved"); }
+ 			if(write_server() != 0) { tpl_addMsg(vars, "Write Config failed!"); } else { tpl_addMsg(vars, "Reader config updated and saved"); }
  
 -			if(is_network_reader(rdr))    //physical readers make trouble if re-started
-+		if(is_network_reader(rdr) || rdr->typ == R_EMU) //physical readers make trouble if re-started
++			if(is_network_reader(rdr) || rdr->typ == R_EMU)    //physical readers make trouble if re-started
  			{
  				if(rdr->typ != R_GBOX)
  				{
@@ -12058,18 +12055,16 @@ index c4513311..4d3177cc 100644
  		0
  	};
 diff --git a/oscam-config.h b/oscam-config.h
-index 743095fb..c5db786c 100644
+index 743095fb..801e2719 100644
 --- a/oscam-config.h
 +++ b/oscam-config.h
-@@ -70,8 +70,9 @@ enum ftab_fn
- 	FTAB_LOCALCARDS            = 0x20,
+@@ -71,7 +71,8 @@ enum ftab_fn
  	FTAB_IGNCHKSMCAID          = 0x40,
  	FTAB_IGNCRCCEX4USERONLYFOR = 0x80,
--	FTAB_DOUBLECHECK           = 0x100,
+ 	FTAB_DOUBLECHECK           = 0x100,
 -	FTAB_CCCGBXRESHARE         = 0x200
-+	FTAB_DOUBLECHECK          = 0x100,
-+	FTAB_CCCGBXRESHARE        = 0x200,
-+	FTAB_EMUAU                = 0x400
++	FTAB_CCCGBXRESHARE         = 0x200,
++	FTAB_EMUAU                 = 0x400
  };
  
  void ftab_fn(const char *token, char *value, void *setting, long ftab_type, FILE *f);
@@ -12178,7 +12173,7 @@ index 576804c9..6e1c7137 100644
  	return "unknown";
  }
 diff --git a/oscam.c b/oscam.c
-index 3e9d82b5..491797cd 100644
+index 96004e9a..6179817b 100644
 --- a/oscam.c
 +++ b/oscam.c
 @@ -44,6 +44,10 @@
@@ -12192,7 +12187,7 @@ index 3e9d82b5..491797cd 100644
  #ifdef WITH_SSL
  #include <openssl/crypto.h>
  #include <openssl/ssl.h>
-@@ -466,6 +470,8 @@ static void write_versionfile(bool use_stdout)
+@@ -465,6 +469,8 @@ static void write_versionfile(bool use_stdout)
  #ifdef WITH_SIGNING
  	write_conf(WITH_SIGNING, "Binary signing support");
  #endif
@@ -12201,7 +12196,7 @@ index 3e9d82b5..491797cd 100644
  
  	fprintf(fp, "\n");
  	write_conf(MODULE_CAMD33, "camd 3.3x");
-@@ -1801,6 +1807,9 @@ const struct s_cardreader *cardreaders[] =
+@@ -1800,6 +1806,9 @@ const struct s_cardreader *cardreaders[] =
  #ifdef CARDREADER_STINGER
  	&cardreader_stinger,
  #endif
@@ -12211,7 +12206,7 @@ index 3e9d82b5..491797cd 100644
  
  	NULL
  };
-@@ -1983,6 +1992,9 @@ int32_t main(int32_t argc, char *argv[])
+@@ -1982,6 +1991,9 @@ int32_t main(int32_t argc, char *argv[])
  
  	init_sidtab();
  	init_readerdb();
